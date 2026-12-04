@@ -1,6 +1,6 @@
 = Networking Services
 :description: Learn how CoreDNS, Traefik Ingress controller, Network Policy controller, and ServiceLB work in K3s
-:revdate: 2026-11-06
+:revdate: 2026-12-04
 :page-languages: [en, de, es, fr, ja, pt, zh]
 :page-revdate: {revdate}
 
@@ -67,6 +67,8 @@ Starting with the June 2026 releases (v1.33.13+k3s1, v1.34.9+k3s1, v1.35.6+k3s1 
 === Gateway API
 
 Gateway API is a family of Kubernetes resources that provide dynamic infrastructure provisioning and advanced traffic routing. While the traditional Ingress API is still supported (and not planned to be deprecated), the Gateway API provides a more expressive, role-oriented, and extensible way to manage service exposure.
+
+If the `helm-install-gateway-api-crd` Job is Pending because its pod cannot tolerate your node taints, see xref:add-ons/helm.adoc#_tolerations_for_helm_jobs[Tolerations for Helm Jobs].
 
 K3s comes with Traefik v3, which includes optional support for the Gateway API. In order to enable Gateway API support, deploy a HelmChartConfig that sets `providers.kubernetesGateway.enabled` to true. For example:
 
