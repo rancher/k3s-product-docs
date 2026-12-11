@@ -1,6 +1,6 @@
 = Architecture
 :description: Learn about K3s architecture, including server and agent node roles, single-server and high-availability configurations, agent registration, load balancer
-:revdate: 2026-11-06
+:revdate: 2026-12-11
 :page-languages: [en, de, es, fr, ja, pt, zh]
 :page-revdate: {revdate}
 
@@ -69,6 +69,27 @@ The load-balancer maintains a dynamic list of server endpoints, and uses these a
 The default (and initially only) endpoint is seeded by the hostname from the `--server` address.
 When connected to the cluster, the agent retrieves a list of kube-apiserver addresses from the Kubernetes service endpoint list in the default namespace.
 Endpoint addresses are synced to the load-balancer, which then maintains stable connections to all servers in the cluster, providing a connection to the kube-apiserver that tolerates outages of individual servers.
+
+The load-balancer selects a server for each new connection according to the policy set by the `--apiserver-lb-policy` agent flag:
+
+[cols="1,3"]
+|===
+| Value | Effect
+
+| `first` (default)
+| All connections are sent to the same server. If that server fails, its connections are closed and new connections are sent to another server, preferring one that has recently recovered.
+
+| `weighted-random`
+| Each new connection is sent to a healthy server selected at random. A server that has recently recovered is twice as likely to be selected.
+|===
+
+The flag is set on each node individually, and has no effect on servers that run the kube-apiserver, as they connect to the local apiserver directly.
+
+[IMPORTANT]
+.Version Gate
+====
+The `apiserver-lb-policy` flag is available as of the TODO releases: TODO
+====
 
 [#_node_password_secrets]
 === Node-password secrets
