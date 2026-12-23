@@ -64,6 +64,8 @@ spec:
   version: 4.3.204 # Always use the same version for both charts
   targetNamespace: kube-system
   valuesContent: |-
+    global:
+      systemDefaultRegistry: registry.rancher.com
     config:
       fullnameOverride: multus
       cni_conf:
@@ -107,6 +109,8 @@ spec:
   version: 4.3.204 # Always use the same version for both charts
   targetNamespace: kube-system
   valuesContent: |-
+    global:
+      systemDefaultRegistry: registry.rancher.com
     config:
       fullnameOverride: multus
       cni_conf:
@@ -182,6 +186,8 @@ spec:
   version: 4.3.204 # Always use the same version for both charts
   targetNamespace: kube-system
   valuesContent: |-
+    global:
+      systemDefaultRegistry: registry.rancher.com
     config:
       fullnameOverride: multus
       cni_conf:
@@ -224,7 +230,7 @@ spec:
     spec:
       containers:
       - name: shell
-        image: docker.io/rancher/mirrored-library-busybox:1.36.1
+        image: registry.rancher.com/rancher/mirrored-library-busybox:1.36.1
         imagePullPolicy: IfNotPresent
         command:
           - sleep
