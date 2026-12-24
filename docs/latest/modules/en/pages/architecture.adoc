@@ -1,6 +1,6 @@
 = Architecture
 :description: Learn about K3s architecture, including server and agent node roles, single-server and high-availability configurations, agent registration, load balancer
-:revdate: 2026-12-14
+:revdate: 2026-12-23
 :page-languages: [en, de, es, fr, ja, pt, zh]
 :page-revdate: {revdate}
 
@@ -88,7 +88,7 @@ The flag is set on each node individually, and has no effect on servers that run
 [IMPORTANT]
 .Version Gate
 ====
-The `apiserver-lb-policy` flag is available as of the K3s releases: v1.37.4+k3s1, v1.36.8+k3s1, and v1.35.12+k3s1.
+The `apiserver-lb-policy` flag is available as of the December 2026 K3s releases: v1.38.0+k3s1, v1.37.4+k3s1, v1.36.8+k3s1, and v1.35.12+k3s1.
 ====
 
 [#_node_password_secrets]
