@@ -1,7 +1,7 @@
 = High Availability External DB
 :description: Install a high-availability K3s cluster with an external database by setting up a datastore, launching server nodes, and configuring the cluster
 :page-languages: [en, de, es, fr, ja, pt, zh]
-:revdate: 2026-11-06
+:revdate: 2026-12-24
 :page-revdate: {revdate}
 
 This section describes how to install a high-availability {k3s-product-name} cluster with an external database.
@@ -42,13 +42,16 @@ For example, a command like the following could be used to install the K3s serve
 
 [,bash]
 ----
-curl -sfL https://get.k3s.io | INSTALL_K3S_ARTIFACT_URL=<PRIME-ARTIFACTS-URL>/k3s sh -s - server \
-  --token=SECRET \
-  --datastore-endpoint="mysql://username:password@tcp(hostname:3306)/database-name" \
+curl -sfL https://get.k3s.io | INSTALL_K3S_ARTIFACT_URL=<PRIME-ARTIFACTS-URL>/k3s \
+  K3S_TOKEN=SECRET \
+  K3S_DATASTORE_ENDPOINT="mysql://username:password@tcp(hostname:3306)/database-name" \
+  sh -s - server \
   --tls-san=<FIXED_IP> # Optional, needed if using a fixed registration address
 ----
 
 Where `INSTALL_K3S_ARTIFACT_URL` is the https://scc.suse.com/rancher-docs/rancherprime/latest/en/reference-guide.html#prime-artifacts-url[Prime Artifacts URL]
+
+The token and datastore endpoint are passed as environment variables, as command line arguments are stored in the service configuration, which can be read by all local users. See xref:installation/configuration.adoc#_configuration_with_install_script[Configuration with install script] for more information.
 
 The datastore endpoint format differs based on the database type. For details, refer to the section on xref:datastore/datastore.adoc#_datastore_endpoint_format_and_functionality[datastore endpoint formats.]
 
@@ -80,9 +83,10 @@ Additional server nodes can then be added xref:cli/server.adoc#_cluster_options[
 
 [,bash]
 ----
-curl -sfL https://get.k3s.io | INSTALL_K3S_ARTIFACT_URL=<PRIME-ARTIFACTS-URL>/k3s sh -s - server \
-  --token=SECRET \
-  --datastore-endpoint="mysql://username:password@tcp(hostname:3306)/database-name"
+curl -sfL https://get.k3s.io | INSTALL_K3S_ARTIFACT_URL=<PRIME-ARTIFACTS-URL>/k3s \
+  K3S_TOKEN=SECRET \
+  K3S_DATASTORE_ENDPOINT="mysql://username:password@tcp(hostname:3306)/database-name" \
+  sh -s - server
 ----
 
 There are a few config flags that must be the same in all server nodes:
